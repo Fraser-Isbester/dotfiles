@@ -1,0 +1,21 @@
+views:
+  v1/services:
+    sortColumn: NAME:asc
+    columns:
+      - NAME
+  v1/nodes:
+    sortColumn: AGE:asc
+    columns:
+      - NAME
+      - STATUS
+      - AGE
+      - PODS
+      - '%CPU' # CPU usage percentage of total node allocatable
+      - CPU/A
+      - '%MEM' # Memory usage percentage of total node allocatable
+      - MEM/A
+      - ZONE:.metadata.labels.topology\.kubernetes\.io/zone # ex. us-east4-a
+      - CLASS:.metadata.labels.cloud\.google\.com/gke-provisioning # ex. spot|standard
+      - ROLE|H
+      - CPU|H
+      - MEM|H
